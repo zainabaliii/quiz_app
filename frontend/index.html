@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Quiz Application</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">📚 Quiz App</a>
+            <div class="navbar-nav ms-auto">
+                <span class="nav-link" id="userDisplay">Guest</span>
+                <button class="btn btn-outline-light ms-2" id="logoutBtn" style="display:none;">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <!-- Auth Section -->
+        <div id="authSection" class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <ul class="nav nav-tabs mb-3" role="tablist">
+                            <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#login">Login</a></li>
+                            <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#register">Register</a></li>
+                        </ul>
+
+                        <div class="tab-content">
+                            <!-- Login Tab -->
+                            <div id="login" class="tab-pane fade show active">
+                                <form id="loginForm">
+                                    <div class="mb-3">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="loginEmail" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Password</label>
+                                        <input type="password" class="form-control" id="loginPassword" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100">Login</button>
+                                </form>
+                            </div>
+
+                            <!-- Register Tab -->
+                            <div id="register" class="tab-pane fade">
+                                <form id="registerForm">
+                                    <div class="mb-3">
+                                        <label class="form-label">Username</label>
+                                        <input type="text" class="form-control" id="regUsername" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="regEmail" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Password</label>
+                                        <input type="password" class="form-control" id="regPassword" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-success w-100">Register</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Section (Hidden until login) -->
+        <div id="quizSection" style="display:none;">
+            <!-- Quiz List -->
+            <div id="quizList" class="row">
+                <h2 class="mb-4">Available Quizzes</h2>
+                <div id="quizzesContainer" class="row"></div>
+                <div id="userResults" class="mt-5"></div>
+            </div>
+
+            <!-- Quiz Questions -->
+            <div id="quizContainer" style="display:none;">
+                <button class="btn btn-secondary mb-3" id="backBtn">← Back to Quizzes</button>
+                <div class="card shadow">
+                    <div class="card-body">
+                        <h3 id="quizTitle"></h3>
+                        <div id="questionsContainer"></div>
+                        <button class="btn btn-success btn-lg mt-4 w-100" id="submitBtn">Submit Quiz</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+    <script src="quiz.js"></script>
+</body>
+</html>
